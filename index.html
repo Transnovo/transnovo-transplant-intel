@@ -64,7 +64,6 @@ body{background:var(--ivory);color:var(--ink);
 
 /* 编辑网格卡片 */
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
-@media(max-width:980px){.cols2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
 .blk h3{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 
 /* 柱状图(细金条) */
@@ -130,6 +129,67 @@ body{background:var(--ivory);color:var(--ink);
 
 footer{border-top:1px solid var(--ink);margin-top:70px;padding:34px 48px;text-align:center;color:var(--ink3);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
 #errbox{display:none;background:#fbf3f3;border:1px solid #d8bcbc;color:var(--wine);padding:14px 20px;margin:20px 48px 0;font-size:13px;font-family:monospace}
+
+/* ===== 响应式：平板 ===== */
+@media(max-width:980px){
+  .cols2{grid-template-columns:1fr;gap:36px}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .topbar .in{padding:16px 28px}
+  .hero{padding:48px 28px 32px}
+  .menu{padding:0 28px}
+  .wrap{padding:44px 28px 60px}
+}
+/* ===== 响应式：手机横向 / 大屏手机 ===== */
+@media(max-width:768px){
+  .topbar .in{padding:14px 20px;min-height:64px}
+  .topbar .brand img{height:34px}
+  .topbar .meta{font-size:9px;letter-spacing:.12em;line-height:1.6}
+  .topbar .meta b{font-size:10px;letter-spacing:.14em}
+  .hero{padding:40px 20px 28px}
+  .hero .kicker{font-size:9px;letter-spacing:.24em;margin-bottom:16px}
+  .hero h1{font-size:30px;letter-spacing:.03em;line-height:1.4}
+  .hero p{font-size:12px;letter-spacing:.04em}
+  .hero .rule{margin:20px auto}
+  .menu{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
+  .menu button{padding:15px 20px;font-size:11px;letter-spacing:.14em;flex:0 0 auto;white-space:nowrap}
+  .menu button.on::after{left:20px;right:20px}
+  .wrap{padding:36px 20px 56px}
+  .sechead{gap:12px;flex-wrap:wrap}
+  .sechead .no{font-size:24px}
+  .sechead h2{font-size:20px;letter-spacing:.08em}
+  .sechead .sub{display:none}
+  .hairline{margin:14px 0 24px}
+  .kpi{padding:18px 6px}
+  .kpi b{font-size:26px}
+  .kpi span{font-size:9px;letter-spacing:.12em}
+  .filters{gap:16px}
+  .fld select,.fld input{min-width:140px;font-size:13px}
+  .fld input{min-width:160px}
+  .tblwrap{max-height:70vh;-webkit-overflow-scrolling:touch}
+  .tbl th,.tbl td{padding:12px 12px;font-size:12px}
+  footer{padding:24px 20px;font-size:10px;letter-spacing:.16em}
+  #errbox{margin:16px 20px 0}
+}
+/* ===== 响应式：窄屏手机（iPhone 等） ===== */
+@media(max-width:480px){
+  .topbar .in{padding:12px 16px;min-height:56px}
+  .topbar .brand img{height:30px}
+  .topbar .meta{font-size:0;line-height:1}
+  .topbar .meta b{font-size:11px;letter-spacing:.1em}
+  .hero{padding:34px 16px 24px}
+  .hero .kicker{font-size:8px;letter-spacing:.18em}
+  .hero h1{font-size:25px}
+  .hero p{font-size:11px}
+  .wrap{padding:30px 16px 48px}
+  .kpi b{font-size:22px}
+  .kpi span{font-size:8px;letter-spacing:.08em}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .filters{flex-direction:column;align-items:stretch;gap:14px}
+  .fld select,.fld input{width:100%;min-width:0}
+  .tbl th,.tbl td{padding:10px 10px;font-size:11.5px}
+  footer{padding:20px 16px;font-size:9px;letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
