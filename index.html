@@ -141,6 +141,7 @@ footer{border-top:1px solid var(--ink);margin-top:70px;padding:34px 48px;text-al
 .pv-live i{width:7px;height:7px;border-radius:50%;background:#e61e6c;display:inline-block;box-shadow:0 0 0 4px rgba(230,30,108,.13);animation:wkpulse 2s infinite}
 @keyframes wkpulse{0%,100%{box-shadow:0 0 0 4px rgba(230,30,108,.13)}50%{box-shadow:0 0 0 8px rgba(230,30,108,0)}}
 .wk-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:start}
+.wk-grid.solo{grid-template-columns:1fr}
 /* 空占位（下月暂无数据） */
 .wk-empty{background:var(--paper);border:1px dashed var(--line);padding:40px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px}
 .wk-empty .em-ico{font-family:Georgia,serif;font-size:40px;color:var(--line);line-height:1;margin-bottom:16px}
@@ -374,7 +375,7 @@ footer{border-top:1px solid var(--ink);margin-top:70px;padding:34px 48px;text-al
       <h3 class="serif">下个月预告</h3>
       <span class="pv-en">Next Month</span>
     </div>
-    <div class="wk-grid" id="nextMonthGrid"></div>
+    <div class="wk-grid solo" id="nextMonthGrid"></div>
   </div>
 </div></div>
 
@@ -436,16 +437,6 @@ document.getElementById("kpis").innerHTML=kpis.map(function(k){
     var agenda=(w.agenda&&w.agenda.length)?('<div class="wk-agenda-wrap"><table class="wk-agenda">'+ah+'</table></div>'):"";
     return '<div class="wk-card">'+top+note+agenda+'</div>';
   }
-  function fetchHTML(){
-    return '<div class="wk-fetch"><h3>会议日程自动抓取</h3>'
-      +'<div class="wk-fetch-en">Auto-Crawler · Schedule Feed</div>'
-      +'<div class="wk-status"><span class="wk-dot soon"></span><span>数据源待接入 · 暂无自动抓取</span></div>'
-      +'<div class="wk-fetch-flow">'
-      +'<div class="wk-flow-step"><span class="no">01</span><span class="tx"><b>会议官网 / 会务平台</b>锁定各学会、承办医院与第三方会务系统</span></div>'
-      +'<div class="wk-flow-step"><span class="no">02</span><span class="tx"><b>议程结构化解析</b>抽取时间、主题、讲者、主持与分会场</span></div>'
-      +'<div class="wk-flow-step"><span class="no">03</span><span class="tx"><b>实时推送至本界面</b>自动更新本周及下月会议预告</span></div>'
-      +'</div><div class="wk-fetch-note">抓取地址建立后即可接入。<em>下月预告将在数据源接入后自动填充</em>。</div></div>';
-  }
   function emptyHTML(){
     return '<div class="wk-empty"><div class="em-ico serif">—</div>'
       +'<div class="em-tt">下月会议预告 · 待发布</div>'
@@ -455,10 +446,10 @@ document.getElementById("kpis").innerHTML=kpis.map(function(k){
   var tw=document.getElementById("thisWeekGrid"), twArr=pv.thisWeek||[];
   if(twArr.length){tw.innerHTML=twArr.map(cardHTML).join("");}
   else{tw.innerHTML='<div class="wk-empty"><div class="em-ico serif">—</div><div class="em-tt">本周暂无会议预告</div><div class="em-ds">数据源接入后将自动更新。</div></div>';}
-  /* 下月：有数据则渲染卡片，无数据显示空占位 + 抓取界面 */
+  /* 下月：有数据则渲染卡片，无数据显示空占位 */
   var nm=document.getElementById("nextMonthGrid"), nmArr=pv.nextMonth||[];
-  if(nmArr.length){nm.innerHTML=nmArr.map(cardHTML).join("")+fetchHTML();}
-  else{nm.innerHTML=emptyHTML()+fetchHTML();}
+  if(nmArr.length){nm.innerHTML=nmArr.map(cardHTML).join("");}
+  else{nm.innerHTML=emptyHTML();}
   bindLightbox();
 })();
 
