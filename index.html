@@ -14,7 +14,20 @@
     var isTablet=/iPad/i.test(ua)||/Tablet/i.test(ua)||(isAndroid&&!/Mobile/i.test(ua));
     var isMobile=isIOS||isAndroid||isHarmony||/Mobile|Mobi/i.test(ua);
     var cls=[],name='桌面设备',os='Desktop',form='桌面';
-    if(isIOS){os='iOS';name=/iPad/i.test(ua)?'iPad':(/iPod/i.test(ua)?'iPod touch':'iPhone');}
+    if(isIOS){
+      os='iOS';
+      if(/iPad/i.test(ua)){name='iPad';}
+      else if(/iPod/i.test(ua)){name='iPod touch';}
+      else{
+        /* iPhone 全系列按屏幕短边细分机型档位，确保 SE/标准/Plus/Pro Max 都匹配 */
+        var sw=Math.min(window.screen&&window.screen.width||window.innerWidth,
+                        window.screen&&window.screen.height||window.innerHeight);
+        if(!sw||isNaN(sw))sw=window.innerWidth;
+        var tier=sw<=360?'se':(sw<=400?'std':(sw<=420?'plus':'max'));
+        cls.push('iphone-'+tier);
+        name='iPhone '+({se:'SE / 小屏',std:'标准屏',plus:'Plus 大屏',max:'Pro Max'}[tier]);
+      }
+    }
     else if(isHarmony){os='HarmonyOS';name='华为设备';}
     else if(isAndroid){os='Android';name='Android 设备';}
     if(isTablet){cls.push('dev-tablet');form='平板';}
@@ -301,6 +314,15 @@ footer{border-top:1px solid var(--ink);margin-top:70px;padding:34px 48px;text-al
 .dev-tablet .hero h1{font-size:40px}
 /* 高分屏：细线更清晰 */
 .dpr-high .hairline,.dpr-high .sechead{border-color:var(--line-soft)}
+/* iPhone 分档：SE/小屏 更紧凑 */
+.iphone-se .hero{padding-top:28px;padding-bottom:20px}
+.iphone-se .hero h1{font-size:22px}
+.iphone-se .kpi b{font-size:20px}
+.iphone-se .topbar .brand img{height:26px}
+/* iPhone 大屏 / Pro Max：适当放大标题、加宽留白 */
+.iphone-plus .hero h1,.iphone-max .hero h1{font-size:32px}
+.iphone-plus .wrap,.iphone-max .wrap{padding-left:22px;padding-right:22px}
+.iphone-plus .kpi b,.iphone-max .kpi b{font-size:26px}
 /* 手机横屏：压缩纵向留白 */
 .orient-landscape.dev-mobile .hero{padding-top:26px;padding-bottom:18px}
 .orient-landscape.dev-mobile .hero h1{font-size:24px}
